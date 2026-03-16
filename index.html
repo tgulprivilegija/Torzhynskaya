@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Торжинская — Новое направление и партнёрство</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #eef2f9;
+  --glass-bg: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.85);
+  --glass-shadow: rgba(100,120,180,0.08);
+  --text-primary: #1a2138;
+  --text-secondary: #4a5578;
+  --text-muted: #8892ab;
+  --accent: #4f7cff;
+  --accent-light: #e8eeff;
+  --accent-dim: rgba(79,124,255,0.1);
+  --warn: #f5944e;
+  --warn-light: #fff3e8;
+  --success: #2dba8e;
+  --success-light: #e5f8f2;
+  --idea: #a87bff;
+  --idea-light: #f2ecff;
+  --mind: #e85d9c;
+  --mind-light: #fde8f2;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --p1: #e91e8c;
+  --p2: #2196f3;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  padding: 16px 12px 64px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -10%; left: -10%;
+  width: 50%; height: 50%;
+  background: radial-gradient(circle, rgba(79,124,255,0.10) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -10%; right: -5%;
+  width: 45%; height: 45%;
+  background: radial-gradient(circle, rgba(168,123,255,0.08) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── GLASSMORPHISM CARD ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 24px var(--glass-shadow), 0 0 0 1px rgba(255,255,255,0.5) inset;
+  margin-bottom: 10px;
+}
+
+/* ── NLC LOGO ── */
+.nlc-logo-wrap {
+  margin-bottom: 18px;
+}
+.nlc-logo-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(224,229,236,0.6);
+  border-radius: 20px;
+}
+.nlc-tile {
+  background: #eef0f3;
+  border-radius: 14px;
+  padding: 10px 18px;
+  box-shadow: 5px 5px 10px rgba(163,177,198,0.6), -4px -4px 8px rgba(255,255,255,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+}
+.nlc-tile.arrow-tile {
+  min-width: 48px;
+  padding: 10px 14px;
+}
+.nlc-tile span {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+.nlc-next  { color: #E91E8C; }
+.nlc-level { color: #2196F3; }
+.nlc-club  { color: #4CAF50; }
+
+/* ── HEADER ── */
+.header { padding: 24px 20px 20px; }
+.header-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #4f7cff, #a87bff, #e85d9c);
+  border-radius: 4px 4px 0 0;
+  margin: -24px -20px 20px;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+.header-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: clamp(19px, 4vw, 26px);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  margin-bottom: 12px;
+}
+
+.header-summary {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--accent-dim);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.meta-chip svg { opacity: 0.6; flex-shrink: 0; }
+
+.participants-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.85);
+  border-radius: 20px;
+  padding: 6px 14px 6px 10px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background 0.2s;
+}
+.participants-toggle:hover { background: rgba(255,255,255,0.85); }
+.participants-toggle svg { opacity: 0.5; }
+.participants-toggle .count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+.chevron-p {
+  margin-left: auto;
+  transition: transform 0.25s ease;
+}
+.participants-toggle[aria-expanded="true"] .chevron-p { transform: rotate(180deg); }
+
+.participants-body {
+  display: none;
+  padding: 10px 14px 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.participants-body.open { display: flex; }
+
+.participant-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.participant-tag .role {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 12px;
+  font-style: italic;
+}
+.participant-tag .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── SECTIONS ── */
+.section { overflow: hidden; }
+
+.section-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;
+  transition: background 0.15s;
+  border-radius: var(--radius);
+}
+.section-toggle:hover { background: rgba(255,255,255,0.4); }
+
+.section-icon {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.section-icon.blue   { background: var(--accent-light); color: var(--accent); }
+.section-icon.pink   { background: var(--mind-light);   color: var(--mind); }
+.section-icon.orange { background: var(--warn-light);   color: var(--warn); }
+.section-icon.green  { background: var(--success-light);color: var(--success); }
+.section-icon.purple { background: var(--idea-light);   color: var(--idea); }
+
+.section-label { flex: 1; min-width: 0; }
+.section-label .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 2px;
+}
+.section-label .title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+  line-height: 1.3;
+}
+.section-label .brief {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.section-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+.section-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.section-body.open { max-height: 9000px; }
+
+.section-body-inner { padding: 4px 18px 18px; }
+
+.discussion-label {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(136,146,171,0.12);
+  padding: 3px 8px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+/* ── ITEM ── */
+.item {
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.45);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.item:hover { border-color: rgba(255,255,255,0.95); }
+.item:last-child { margin-bottom: 0; }
+
+.item-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 11px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;
+}
+.item-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.item-dot.blue   { background: var(--accent); }
+.item-dot.pink   { background: var(--mind); }
+.item-dot.orange { background: var(--warn); }
+.item-dot.green  { background: var(--success); }
+.item-dot.purple { background: var(--idea); }
+
+.item-summary {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+  line-height: 1.4;
+}
+
+.item-expand-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.25s;
+  margin-top: 2px;
+}
+.item-toggle[aria-expanded="true"] .item-expand-icon { transform: rotate(180deg); }
+
+.item-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.item-detail.open { max-height: 2000px; }
+
+.item-detail-inner {
+  padding: 4px 14px 14px 30px;
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+.item-detail-inner p { margin-top: 8px; }
+.item-detail-inner p:first-child { margin-top: 0; }
+.item-detail-inner ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+}
+.item-detail-inner ul li {
+  padding: 4px 0 4px 14px;
+  position: relative;
+}
+.item-detail-inner ul li::before {
+  content: '·';
+  position: absolute;
+  left: 2px;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.quote {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--accent);
+  background: rgba(79,124,255,0.06);
+  border-radius: 0 8px 8px 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: #5a6580;
+}
+.quote-p1 { border-left-color: var(--p1); background: rgba(233,30,140,0.06); }
+.quote-p2 { border-left-color: var(--p2); background: rgba(33,150,243,0.06); }
+
+.quote-author {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.quote-author.c-p1 { color: var(--p1); }
+.quote-author.c-p2 { color: var(--p2); }
+
+/* ── OPEN QUESTION INLINE ── */
+.inline-question {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 9px 12px;
+  background: rgba(168,123,255,0.07);
+  border: 1px solid rgba(168,123,255,0.18);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.inline-question-mark {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--idea);
+  flex-shrink: 0;
+}
+
+/* ── TASKS ── */
+.tasks-section { padding: 18px 18px 20px; }
+.tasks-section-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tasks-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(136,146,171,0.2);
+}
+
+.owner-group { margin-bottom: 18px; }
+.owner-group:last-child { margin-bottom: 0; }
+
+.owner-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.owner-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.task-card {
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  transition: border-color 0.2s;
+}
+.task-card:hover { border-color: rgba(255,255,255,1); }
+
+.task-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.task-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+.task-badge.action   { background: var(--accent-light); color: var(--accent); }
+.task-badge.next     { background: var(--warn-light); color: var(--warn); }
+.task-badge.decision { background: var(--success-light); color: var(--success); }
+
+.task-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+.task-detail {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.task-deadline {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.header        { animation: fadeSlideIn 0.5s ease both; }
+.section:nth-child(1) { animation: fadeSlideIn 0.5s 0.08s ease both; }
+.section:nth-child(2) { animation: fadeSlideIn 0.5s 0.14s ease both; }
+.section:nth-child(3) { animation: fadeSlideIn 0.5s 0.20s ease both; }
+.tasks-wrap    { animation: fadeSlideIn 0.5s 0.28s ease both; }
+
+/* ── RESPONSIVE ── */
+@media (min-width: 640px) {
+  body { padding: 32px 20px 80px; }
+  .section-icon { width: 38px; height: 38px; border-radius: 10px; }
+  .section-label .title { font-size: 15px; }
+}
+@media (min-width: 1024px) {
+  body { padding: 48px 32px 100px; }
+  .container { max-width: 780px; }
+  .tasks-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ══════════════════════════════ HEADER ══════════════════════════════ -->
+  <div class="glass-card header">
+    <div class="header-stripe"></div>
+
+    <div class="nlc-logo-wrap">
+      <div class="nlc-logo-bar">
+        <div class="nlc-tile"><span class="nlc-next">NEXT</span></div>
+        <div class="nlc-tile"><span class="nlc-level">LEVEL</span></div>
+        <div class="nlc-tile"><span class="nlc-club">CLUB</span></div>
+        <div class="nlc-tile arrow-tile">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <polygon points="3 11 22 2 13 21 11 13 3 11" fill="#FF9800"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-label">Партнёрская встреча</div>
+    <h1>Торжинская — Новое направление и партнёрство</h1>
+
+    <div class="header-summary">
+      Юлия Торжинская пришла с запросом: как монетизировать постоянный незакрытый спрос на монтажёров рилсов в её Content Club. Александр предложил несколько вариантов и партнёрство через AiVocado Production. Договорились продолжить детальное обсуждение вечером.
+    </div>
+
+    <div class="meta-row">
+      <span class="meta-chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        16 марта 2026
+      </span>
+      <span class="meta-chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        ~25 минут
+      </span>
+    </div>
+
+    <button class="participants-toggle" aria-expanded="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      Участники
+      <span class="count">2</span>
+      <svg class="chevron-p" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+
+    <div class="participants-body">
+      <span class="participant-tag">
+        <span class="dot" style="background:var(--p1)"></span>
+        Александр Погорелый
+        <span class="role">— Владелец Привилегии / AI Production</span>
+      </span>
+      <span class="participant-tag">
+        <span class="dot" style="background:var(--p2)"></span>
+        Юлия Торжинская
+        <span class="role">— Владелец Content Club</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ SEC 01 ══════════════════════════════ -->
+  <div class="glass-card section">
+    <button class="section-toggle" aria-expanded="false">
+      <div class="section-icon blue">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+        </svg>
+      </div>
+      <div class="section-label">
+        <span class="num">01</span>
+        <span class="title">Идея: монетизация спроса на монтажёров</span>
+        <span class="brief">Юля пришла с запросом — как превратить постоянный спрос в деньги</span>
+      </div>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <span class="discussion-label">Контекст</span>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot blue"></div>
+            <div class="item-summary">Юлия обратилась с предложением: помочь монетизировать спрос на монтажёров</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>Юля чувствует, что в её Content Club есть устойчивый незакрытый спрос — клиенты постоянно просят порекомендовать монтажёра для рилсов. Она обратилась к Александру с вопросом: как можно превратить это в деньги?</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot blue"></div>
+            <div class="item-summary">Самый частый запрос в Content Club — монтажёр для рилсов</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>Каждая консультация Юли заканчивается запросом «порекомендуй монтажёра». Три проверенных специалиста (Влада, Настя Монтаж, Настя Погорева) загружены полностью. Юля передаёт клиентов вручную — это не масштабируется.</p>
+              <p>Оценочный объём незакрытого спроса: ~30 клиентов в месяц по 400€ = около 12 000€/мес.</p>
+              <div class="quote quote-p2">
+                <span class="quote-author c-p2">Юлия Торжинская</span>
+                «У меня 4 туза и джокер на руках, и я не понимаю, как мне сложить эту комбинацию»
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot blue"></div>
+            <div class="item-summary">Настя Монтаж — сильный исполнитель, не готова вести бизнес самостоятельно</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>8 рилсов за 400€ — конкурентная цена на рынке. Хочет расти и обучать, но боится самостоятельно вести бизнес: не понимает реферальные схемы и комиссии. Идея с агентством её пугает.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ SEC 02 ══════════════════════════════ -->
+  <div class="glass-card section">
+    <button class="section-toggle" aria-expanded="false">
+      <div class="section-icon pink">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 017 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 01-1 1H9a1 1 0 01-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 017-7z"/>
+        </svg>
+      </div>
+      <div class="section-label">
+        <span class="num">02</span>
+        <span class="title">Варианты монетизации</span>
+        <span class="brief">Три пути — реферал, внутри клуба, мини-студия</span>
+      </div>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <span class="discussion-label">Предложенные варианты</span>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot pink"></div>
+            <div class="item-summary">Вариант 1: Реферальная система — передавать клиентов самостоятельным партнёрам с откатом</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>Минимум усилий, но меньше контроля над качеством и меньший доход. Юля остаётся посредником без операционной нагрузки.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot pink"></div>
+            <div class="item-summary">Вариант 2: Услуга монтажа внутри Content Club — монтажёры становятся кураторами</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>Монтажёры дают обратную связь в клубе и закрывают клиентов через него. Юля выступает лицом, получает комиссию. Плюс: органично вписывается в аудиторию. Минус: требует операционного управления.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot pink"></div>
+            <div class="item-summary">Вариант 3 (рекомендованный): Мини-студия на базе AiVocado Production — Настя как руководитель команды</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>Не обучать монтажёров с нуля — они уйдут в самостоятельное плавание. Вместо этого: взять фрилансеров с опытом под Настю и прокачать их. Настя руководит мини-командой, её доход вырастает в 2–3 раза.</p>
+              <p>Со стороны Привилегии: project management, поток клиентов из Content Club за процент.</p>
+              <div class="quote quote-p1">
+                <span class="quote-author c-p1">Александр Погорелый</span>
+                «Правильная модель — брать фрилансеров под себя, чтобы увеличивать мощность Насти»
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot purple"></div>
+            <div class="item-summary">Александр уточнил формат запроса Юли — консультация или партнёрство?</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>После разбора вариантов Александр спросил: что именно Юля ожидает — разовую консультацию или что-то большее? Ответ Александра задал направление разговора:</p>
+              <div class="quote quote-p1">
+                <span class="quote-author c-p1">Александр Погорелый</span>
+                «Давай подумаем, как делать это в партнёрстве»
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ SEC 03 ══════════════════════════════ -->
+  <div class="glass-card section">
+    <button class="section-toggle" aria-expanded="false">
+      <div class="section-icon orange">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="section-label">
+        <span class="num">03</span>
+        <span class="title">Предложение: партнёрство через AiVocado Production</span>
+        <span class="brief">Юля приносит лиды, Привилегия обслуживает — без операционки</span>
+      </div>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <span class="discussion-label">Суть предложения</span>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot orange"></div>
+            <div class="item-summary">Юля — совладелец AiVocado Production, поток лидов из Content Club</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>Александр предложил дать Юле долю в AiVocado Production — прямой финансовый интерес в росте структуры. Модель: Юля генерирует лиды через Content Club → AiVocado Production обслуживает их.</p>
+              <p>Юля не занимается операционкой. Услуги: рилсы, маркетинговые исследования, консалтинг.</p>
+              <div class="quote quote-p1">
+                <span class="quote-author c-p1">Александр Погорелый</span>
+                «Главная идея — ты приносишь лиды, а мы их обслуживаем. А у тебя голова не болит»
+              </div>
+              <div class="inline-question">
+                <span class="inline-question-mark">?</span>
+                <span>Конкретный размер доли и условия партнёрства — Александр не был готов в моменте, детали обсуждаются вечером</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot orange"></div>
+            <div class="item-summary">Настя Монтаж интегрируется в AiVocado Production на сдельной оплате</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>Настя не становится самостоятельным предпринимателем — интегрируется в AiVocado на сдельной оплате. Получает поток клиентов и управление мини-командой. Её доход вырастает в 2–3 раза.</p>
+              <div class="inline-question">
+                <span class="inline-question-mark">?</span>
+                <span>Финальная структура для Насти: агентство, кураторство или сдельная интеграция — нужно детальное обсуждение вечером</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot orange"></div>
+            <div class="item-summary">Итог встречи: договорились продолжить обсуждение вечером 16.03</div>
+            <svg class="item-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <div class="item-detail-inner">
+              <p>Юля заинтересована в партнёрстве. Александр готовит конкретное предложение по AiVocado Production. После тренировки Юля выходит на связь для детального разговора по структуре и условиям.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ TASKS ══════════════════════════════ -->
+  <div class="glass-card tasks-wrap">
+    <div class="tasks-section">
+      <div class="tasks-section-title">Задачи и следующие шаги</div>
+
+      <!-- Александр -->
+      <div class="owner-group">
+        <div class="owner-group-title">
+          <span class="owner-dot" style="background:var(--p1); box-shadow:0 0 8px var(--p1)"></span>
+          <span style="color:var(--p1)">Александр Погорелый</span>
+        </div>
+        <div class="tasks-grid">
+          <div class="task-card">
+            <div class="task-card-header">
+              <span class="task-badge action">Задача</span>
+            </div>
+            <div class="task-text">Обсудить с Владой возможность интеграции Насти Монтаж в AiVocado Production</div>
+          </div>
+          <div class="task-card">
+            <div class="task-card-header">
+              <span class="task-badge next">Следующий шаг</span>
+            </div>
+            <div class="task-text">Подготовить конкретное предложение по AiVocado Production</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var pToggle = document.querySelector('.participants-toggle');
+  if (pToggle) {
+    pToggle.addEventListener('click', function() {
+      var exp = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!exp));
+      this.nextElementSibling.classList.toggle('open', !exp);
+    });
+  }
+
+  document.querySelectorAll('.section-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var exp = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!exp));
+      this.nextElementSibling.classList.toggle('open', !exp);
+    });
+  });
+
+  document.querySelectorAll('.item-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var exp = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!exp));
+      this.nextElementSibling.classList.toggle('open', !exp);
+    });
+  });
+});
+</script>
+</body>
+</html>
